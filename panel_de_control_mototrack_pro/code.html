@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Dashboard - MotoTrack Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#c6c6cd",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#783200",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "primary-container": "#131b2e",
+                        "tertiary-container": "#0d1c2f",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-container": "#5c2400",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "secondary-container": "#fd761a",
+                        "on-tertiary-container": "#76859b",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#76777d",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface-variant": "#45464d",
+                        "secondary": "#9d4300",
+                        "on-background": "#0b1c30",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#bec6e0",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "surface-container": "#e5eeff",
+                        "surface-tint": "#565e74",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb690",
+                        "surface": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#d5e3fd",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdbca",
+                        "primary": "#000000",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#341100"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        gutter: "20px",
+                        md: "16px",
+                        "container-max": "1440px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "display-lg": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "data-mono": ["13px", { lineHeight: "18px", fontWeight: "500" }],
+                        "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .table-row-hover:hover { background-color: #F1F5F9; }
+        .ambient-shadow { box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased flex">
+<!-- SideNavBar -->
+<nav class="hidden lg:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant py-xl z-40">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-md">
+<img alt="Dealership Logo" class="w-10 h-10 rounded-full object-cover" data-alt="A close-up of a sleek, modern metallic motorcycle tank emblem reflecting a bright studio light. The aesthetic is high-end industrial tech, with sharp contrasts between deep blacks and polished chrome. The mood is precise and high-performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxw5hT6di81GIcAlr6qBkBY48Q0sfEFjR40g1rljW4kr1xxjPzz2sMQ2PzWFC00fRymyUajLhmOg4u7OnBy_AN14s0-xzkBqBfuTY0PdQYbeQTuBhS1dAx03dOgvszWq9kUPnZPQY44-DoZJ8EaEiljMvQMqorU2llclBEXRS6Ewi-7PnFvNAgRA_0nlm0cwn59s9VcYJnGuVOXUSACe4AXIEgmrJYJhQ8S3Ku3-xobraQ3wjDMzfIKEkkI_WnZ1pMzbRsUbB3Vx8"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">Inventory Ops</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Main Warehouse</p>
+</div>
+</div>
+</div>
+<div class="px-lg mb-md">
+<button class="w-full bg-[#F97316] hover:bg-[#E06714] text-white font-label-md text-label-md py-sm rounded flex items-center justify-center gap-sm transition-colors active:shadow-inner">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+                Quick Scan
+            </button>
+</div>
+<ul class="flex-1 flex flex-col gap-sm px-sm">
+<li class="flex items-center gap-md px-lg py-md cursor-pointer text-secondary font-bold border-r-4 border-secondary bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</li>
+<li class="flex items-center gap-md px-lg py-md cursor-pointer text-on-surface-variant hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">motorcycle</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</li>
+<li class="flex items-center gap-md px-lg py-md cursor-pointer text-on-surface-variant hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md text-label-md">Add New</span>
+</li>
+<li class="flex items-center gap-md px-lg py-md cursor-pointer text-on-surface-variant hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</li>
+</ul>
+<ul class="px-sm mt-auto">
+<li class="flex items-center gap-md px-lg py-md cursor-pointer text-on-surface-variant hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Support</span>
+</li>
+</ul>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col lg:ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-lg w-full h-16 sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-on-surface lg:hidden">MotoTrack Pro</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<img alt="Manager Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A portrait of a professional warehouse manager in a crisp light blue shirt, looking confident. The background is slightly blurred showing modern warehouse shelving. The lighting is bright and clean, reflecting a corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuo3N3r63u9YcIXCl_sfp3CYKruj7jwDsAm22l5QeuYCo8s47zQ9_MeCfM5Vl3dJuOBPKnVpVFD30I5jvnWTiN_-HsNLTjvq5FcRmSgtP3lQ7guM7AiIa1IO9kPzWVmkAxhvbBDufQFOKJiWPs1GgrXXc_KuvP_urOESbyg_tbixkmC_RnyLZHrntq6wFdCMax6SxgbHwWu18l_PwJdfphBskphSFukla7ARgmRSMtXDMc2fUK9sHUH_8UO-K2bJFwAJfeleq0M4E"/>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<main class="flex-1 p-lg md:p-xl max-w-container-max mx-auto w-full flex flex-col gap-xl">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-sm">Executive Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Real-time metrics for Main Warehouse</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low px-md py-sm rounded border border-outline-variant">Last updated: Just now</span>
+</div>
+<!-- Metric Cards (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Total Inventory -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed opacity-20 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div>
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Inventory</span>
+<span class="material-symbols-outlined text-primary">two_wheeler</span>
+</div>
+<span class="font-display-lg text-display-lg text-on-surface">1,432</span>
+</div>
+<div class="mt-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary-container text-[16px]">trending_up</span>
+<span class="font-body-sm text-body-sm text-secondary-container font-semibold">+12 units</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last week</span>
+</div>
+</div>
+<!-- Stock Value -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#F97316] opacity-10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div>
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant">Stock Value</span>
+<span class="material-symbols-outlined text-[#F97316]">payments</span>
+</div>
+<span class="font-display-lg text-display-lg text-on-surface font-data-mono">$12.4M</span>
+</div>
+<div class="mt-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-[#F97316] text-[16px]">trending_flat</span>
+<span class="font-body-sm text-body-sm text-[#F97316] font-semibold">Stable</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last week</span>
+</div>
+</div>
+<!-- Monthly Sales -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded flex flex-col justify-between relative overflow-hidden group md:col-span-1">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary opacity-10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+<div>
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-md text-label-md text-on-surface-variant">Monthly Sales (Units)</span>
+<span class="material-symbols-outlined text-secondary">sell</span>
+</div>
+<span class="font-display-lg text-display-lg text-on-surface">284</span>
+</div>
+<div class="mt-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[16px]">trending_up</span>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">+5%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+<!-- Stock by Brand -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-lg">Stock by Brand</h3>
+<div class="flex-1 flex items-end gap-md h-48 mt-auto">
+<div class="flex-1 flex flex-col justify-end group">
+<span class="text-center font-data-mono text-data-mono text-on-surface-variant mb-sm opacity-0 group-hover:opacity-100 transition-opacity">650</span>
+<div class="w-full bg-primary-container rounded-t h-[80%] transition-all hover:opacity-90"></div>
+<span class="text-center font-label-md text-label-md mt-sm text-on-surface">Honda</span>
+</div>
+<div class="flex-1 flex flex-col justify-end group">
+<span class="text-center font-data-mono text-data-mono text-on-surface-variant mb-sm opacity-0 group-hover:opacity-100 transition-opacity">420</span>
+<div class="w-full bg-[#F97316] rounded-t h-[50%] transition-all hover:opacity-90"></div>
+<span class="text-center font-label-md text-label-md mt-sm text-on-surface">Yamaha</span>
+</div>
+<div class="flex-1 flex flex-col justify-end group">
+<span class="text-center font-data-mono text-data-mono text-on-surface-variant mb-sm opacity-0 group-hover:opacity-100 transition-opacity">362</span>
+<div class="w-full bg-surface-tint rounded-t h-[40%] transition-all hover:opacity-90"></div>
+<span class="text-center font-label-md text-label-md mt-sm text-on-surface">Suzuki</span>
+</div>
+</div>
+</div>
+<!-- Recent Additions List -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded flex flex-col overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-[#F1F5F9]">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recent Additions</h3>
+<button class="font-label-md text-label-md text-secondary hover:underline cursor-pointer">View All</button>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#F1F5F9] border-b border-outline-variant">
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant font-bold">Model</th>
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant font-bold">VIN (Last 4)</th>
+<th class="px-md py-sm font-label-md text-label-md text-on-surface-variant font-bold text-right">Price</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<tr class="border-b border-outline-variant table-row-hover cursor-pointer">
+<td class="px-md py-md text-on-surface font-semibold">2024 Honda CBR600RR</td>
+<td class="px-md py-md text-on-surface-variant font-data-mono">8A9F</td>
+<td class="px-md py-md text-on-surface font-data-mono text-right">$12,199</td>
+</tr>
+<tr class="border-b border-outline-variant table-row-hover cursor-pointer">
+<td class="px-md py-md text-on-surface font-semibold">2024 Yamaha MT-09</td>
+<td class="px-md py-md text-on-surface-variant font-data-mono">2B4C</td>
+<td class="px-md py-md text-on-surface font-data-mono text-right">$10,599</td>
+</tr>
+<tr class="border-b border-outline-variant table-row-hover cursor-pointer">
+<td class="px-md py-md text-on-surface font-semibold">2023 Suzuki GSX-R750</td>
+<td class="px-md py-md text-on-surface-variant font-data-mono">9K1L</td>
+<td class="px-md py-md text-on-surface font-data-mono text-right">$12,949</td>
+</tr>
+<tr class="border-b border-outline-variant table-row-hover cursor-pointer">
+<td class="px-md py-md text-on-surface font-semibold">2024 Honda Africa Twin</td>
+<td class="px-md py-md text-on-surface-variant font-data-mono">5X7Z</td>
+<td class="px-md py-md text-on-surface font-data-mono text-right">$14,499</td>
+</tr>
+<tr class="table-row-hover cursor-pointer">
+<td class="px-md py-md text-on-surface font-semibold">2024 Yamaha R7</td>
+<td class="px-md py-md text-on-surface-variant font-data-mono">1M3N</td>
+<td class="px-md py-md text-on-surface font-data-mono text-right">$9,199</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
